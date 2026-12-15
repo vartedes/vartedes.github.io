@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rolo Lab | Apps y 3D</title>
 <meta name="claude:search" content="Sitio portafolio en español de Rolo Lab, un creador de Bogotá que hace apps y herramientas para impresión 3D. La portada muestra el nombre con líneas de capa como una pieza impresa sobre verde azulado oscuro, y capturas reales de las apps. Tiene una página por app con galería de capturas. Parecido al portafolio de un desarrollador independiente.">
-<meta name="description" content="Rolo Lab: apps y herramientas para impresión 3D hechas en Bogotá. Cults Studio, Contramolde3D, Forro Studio, AeroFit Studio, Panel Conductor, SculptEngine, Vida Real, Ancla y más, con capturas reales.">
+<meta name="description" content="Rolo Lab: apps y herramientas para impresión 3D hechas en Bogotá. Cults Studio, Contramolde3D, Forro Studio, Pulidor DTF, AeroFit Studio, Panel Conductor, SculptEngine, Vida Real, Ancla y más, con capturas reales.">
 <meta property="og:title" content="Rolo Lab | Apps y 3D">
 <meta property="og:description" content="Apps y herramientas para impresión 3D hechas en Bogotá. Mira cada una con capturas reales.">
 <meta property="og:type" content="website">
@@ -93,6 +93,10 @@ nav.top a.l:hover{color:#fff;text-decoration:underline;text-underline-offset:5px
 .fila.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fila.tres{grid-template-columns:1.05fr .7fr 1.25fr}
 .fila.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fila.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app .foto.vacia{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:22px;background:var(--hielo);border:2px dashed var(--menta2);color:var(--suave);font-size:15px;line-height:1.4}
+.app .foto.vacia strong{color:var(--placa);font-weight:800;font-size:clamp(26px,2.6vw,34px);font-stretch:80%;letter-spacing:-.01em;line-height:1}
+.estado.dev{background:#e3ece9;color:#33504b}
 .app{display:flex;flex-direction:column;text-decoration:none;color:inherit}
 .app .foto{border-radius:14px;overflow:hidden;background:#0d1214;aspect-ratio:16/10;border:1px solid var(--linea)}
 .app .foto img{width:100%;height:100%;object-fit:cover;object-position:top left}
@@ -167,6 +171,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   .fila.tres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fila.tres .app:first-child{grid-column:1/-1}
   .fila.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fila.trio{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:620px){
   nav.top .wrap{gap:0 18px}
@@ -174,7 +179,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   nav.top .lg{display:none}
   .marca{font-size:21px}
   .nombre{font-size:33vw}
-  .fila.dos,.fila.tres,.fila.cuatro{grid-template-columns:minmax(0,1fr)}
+  .fila.dos,.fila.tres,.fila.cuatro,.fila.trio{grid-template-columns:minmax(0,1fr)}
   .app.cel .foto{aspect-ratio:9/12}
   .idea{grid-template-columns:minmax(0,1fr)}
   .capturas.cel{float:none;width:auto;max-width:380px;margin-right:0}
@@ -244,11 +249,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
     </article>
 
     <div class="grupo">
-      <h3 class="g">Para el taller 3D</h3>
-      <p class="g">Le subes tu modelo y te devuelve la pieza lista para imprimir.</p>
-      <div class="fila dos">
+      <h3 class="g">Para el taller: 3D y estampado DTF</h3>
+      <p class="g">Le subes tu archivo y te devuelve la pieza o el diseño listo para producir.</p>
+      <div class="fila trio">
         <a class="app" href="#contramolde3d"><div class="foto"><img src="media/capturas/contramolde3d.webp" width="1440" height="900" loading="lazy" alt="Contramolde3D generando el molde de un modelo"></div><div class="t"><b>Contramolde3D</b><span class="estado real">Captura real</span></div><span class="d">Del modelo 3D al molde madre imprimible, para sacar copias en silicona.</span></a>
         <a class="app" href="#forro-studio"><div class="foto"><img src="media/capturas/forro-studio.webp" width="1440" height="900" loading="lazy" alt="Forro Studio mostrando un forro de TPU sobre una pieza escaneada"></div><div class="t"><b>Forro Studio</b><span class="estado real">Captura real</span></div><span class="d">Forros de TPU tipo forro de celular, a la medida de cualquier pieza.</span></a>
+        <a class="app" href="#pulidor-dtf"><div class="foto vacia"><strong>Captura en camino</strong>Aquí va la app real apenas la tenga lista para mostrar.</div><div class="t"><b>Pulidor DTF</b><span class="estado dev">En desarrollo</span></div><span class="d">Deja tus diseños limpios y en vectores, listos para el pliego DTF.</span></a>
       </div>
     </div>
 
@@ -366,7 +372,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       </ul>
       <figure class="idea"><video src="media/4_forro_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
     </div>
-    <div class="sig"><a href="#contramolde3d">Anterior: Contramolde3D</a><a href="#aerofit-studio">Siguiente: AeroFit Studio</a></div>
+    <div class="sig"><a href="#contramolde3d">Anterior: Contramolde3D</a><a href="#pulidor-dtf">Siguiente: Pulidor DTF</a></div>
+  </div>
+</article>
+
+<article data-view="pulidor-dtf" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Pulidor DTF: tus diseños listos para el pliego</h1>
+    <p class="intro">Una app de PC para preparar diseños de estampado DTF. La hago para mi propio taller, donde imprimo pliegos de 58 cm para estampar ropa.</p>
+    <div class="chips"><span class="chip">PC</span><span class="chip f">En desarrollo</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="pendiente"><b>Capturas en camino.</b> Pronto subo cómo se ve la app por dentro.</div>
+    <div class="texto">
+      <h2>Lo que estoy construyendo</h2>
+      <ul>
+        <li><b>Detecta cada color</b> del diseño.</li>
+        <li><b>Sube la resolución</b> para que no salga pixelado.</li>
+        <li><b>Separa los colores</b> uno por uno.</li>
+        <li><b>Lo convierte en vectores definidos</b>, con bordes limpios.</li>
+      </ul>
+      <h2>Por qué la hago</h2>
+      <p>Los diseños que llegan para estampar no siempre vienen listos para imprimir. La idea es que la app los deje limpios sin tener que pulirlos a mano uno por uno.</p>
+    </div>
+    <div class="sig"><a href="#forro-studio">Anterior: Forro Studio</a><a href="#aerofit-studio">Siguiente: AeroFit Studio</a></div>
   </div>
 </article>
 
@@ -385,7 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <p>Los renders 3D te muestran cómo se vería la pieza en tu carro antes de imprimirla.</p>
       <figure class="idea"><video src="media/3_aerofit_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
     </div>
-    <div class="sig"><a href="#forro-studio">Anterior: Forro Studio</a><a href="#panel-conductor">Siguiente: Panel Conductor</a></div>
+    <div class="sig"><a href="#pulidor-dtf">Anterior: Pulidor DTF</a><a href="#panel-conductor">Siguiente: Panel Conductor</a></div>
   </div>
 </article>
 
