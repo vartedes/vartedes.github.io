@@ -3,338 +3,574 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vart3des: apps y 3D</title>
-<meta name="claude:search" content="Blog personal en español que presenta las apps y proyectos de un creador de modelos 3D: herramientas para creadores 3D, apps para el día a día y un juego en desarrollo. Tiene una portada con una escultura low-poly girando sobre un fondo verde azulado, tarjetas filtrables por categoría y una entrada por proyecto. Parecido a un portafolio de desarrollador independiente.">
-<meta name="description" content="Apps y herramientas hechas por Vart3des, modelador 3D de Bogotá: Cults Studio, SculptEngine, Contramolde3D, Forro Studio, AeroFit Studio, Panel Conductor, Vida Real y más.">
-<meta property="og:title" content="Vart3des: apps que nacieron en un taller 3D">
-<meta property="og:description" content="Herramientas para creadores 3D, apps para el día a día y un juego hecho en Bogotá. Mira qué hace cada una.">
+<title>Rolo Lab | Apps y 3D</title>
+<meta name="description" content="Rolo Lab: apps y herramientas para impresión 3D hechas en Bogotá. Cults Studio, Contramolde3D, Forro Studio, AeroFit Studio, Panel Conductor, SculptEngine, Vida Real, Ancla y más, con capturas reales.">
+<meta property="og:title" content="Rolo Lab | Apps y 3D">
+<meta property="og:description" content="Apps y herramientas para impresión 3D hechas en Bogotá. Mira cada una con capturas reales.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://vartedes.github.io/media/capturas/cults-inicio.webp">
+<meta name="theme-color" content="#0b3633">
+<link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* VOICE everyday maker, a creator showing his own tools to clients and other creators
-   IDEA a 3D workbench: the clay he sculpts, seen as a mesh, with filament-orange where the brush touches
-   PICTURE a faceted clay sculpt turning slowly on a turntable, one patch lit orange by the brush
-   COLOUR deep teal workshop field, white paper, filament orange accent
-   TYPE Archivo 800 for titles + Archivo 400 for text
-   LAYOUT laptop: teal band, title left, sculpt bleeding right; filter chips over a card grid; phone: title, sculpt, chips, one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1514);--ink:light-dark(#111a19,#e8f0ee);--soft:light-dark(#4a5a58,#a6b7b4);--line:light-dark(#d9e2e0,#22302e);--card:light-dark(#f3f7f6,#111e1d);--teal:#0e3a38;--teal2:#14514d;--mint:#bfe9de;--orange:#ff6a2b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ROLO LAB
+   IDEA a print in progress: the name is built from layer lines like an FDM part, the nozzle line in filament orange
+   COLOUR placa #0b3633 (build plate teal), tinta #062321, menta #bdebdd, filamento #ff6a2b, hielo #eaf4f1, grafito #15211f
+   TYPE Bricolage Grotesque variable only: condensed 800 for the name, normal width for everything else
+   LAYOUT the real screenshots lead; the most valuable app gets the widest room */
+@font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque.woff2) format('woff2-variations'),url(fonts/bricolage-grotesque.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--placa:#0b3633;--tinta:#062321;--placa2:#124a46;--menta:#bdebdd;--menta2:#7fcab4;--fil:#ff6a2b;--hielo:#eaf4f1;--grafito:#15211f;--suave:#4b5f5c;--linea:#c9ddd7}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--hielo);color:var(--grafito);font:17px/1.6 Bricolage,system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
 a{color:inherit}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-nav.top{background:var(--teal);color:#fff;padding:12px max(5vw,16px);position:sticky;top:0;z-index:5}
-nav.top .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
-nav.top .brand{font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;padding:6px 0}
-nav.top a{text-decoration:none;font-size:15px;padding:6px 0;opacity:.85}
-nav.top a:hover,nav.top a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.hero{background:var(--teal);color:#fff;padding-top:8px;padding-bottom:0;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:24px}
-.hero h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:24px 0 16px;text-wrap:balance}
-.hero p{color:var(--mint);max-width:34em;margin:0 0 20px}
-.stats{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 22px;padding:0;list-style:none}
-.stats b{display:block;font-size:30px;font-weight:800;color:#fff;line-height:1.1}
-.stats li{color:var(--mint);font-size:14px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(28px,4vw,56px)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15px}
-.btn.main{background:var(--orange);color:#1b0b03}
-.btn.ghost{border:1.5px solid var(--mint);color:#fff}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.fig{position:relative;min-height:380px;height:min(46vw,470px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-h2.sec{font-weight:800;font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
-.lead{color:var(--soft);margin:0 0 18px;max-width:46em}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
-.chips button{font:600 15px Archivo,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
-.chips button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border-radius:10px;padding:20px;text-decoration:none;transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-.card svg{width:52px;height:52px;color:var(--teal2)}
-:root[data-theme=dark] .card svg{color:var(--mint)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card svg{color:var(--mint)}}
-.card b{font-size:21px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-.card span.d{color:var(--soft);font-size:15.5px;flex:1}
-.card.star{grid-column:span 2;background:var(--teal);color:#fff}
-.card.star svg{color:var(--orange)!important}
-.card.star span.d{color:var(--mint)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--teal);color:var(--mint);padding:2px 9px;border-radius:99px}
-.tag.st{background:var(--orange);color:#1b0b03}
-.card.star .tag{background:var(--teal2)}
-.card.star .tag.st{background:var(--orange)}
-.about{background:var(--teal2);color:#fff}
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.about h2{font-weight:800;font-size:32px;margin:0 0 10px;letter-spacing:-.02em;line-height:1.1}
-.about p{color:var(--mint);margin:0 0 12px}
-.page{max-width:720px;margin:0 auto}
-.page .back{display:inline-block;margin-bottom:12px;color:var(--soft);font-size:15px;min-height:44px;line-height:44px}
-.page .ico{width:64px;height:64px;color:var(--teal2);display:block;margin-bottom:6px}
-:root[data-theme=dark] .page .ico{color:var(--mint)}
-.demo{margin:18px 0 22px}.demo video{width:100%;max-width:320px;aspect-ratio:9/16;border-radius:14px;background:#0e3a38;display:block}.demo figcaption{font-size:13px;opacity:.7;margin-top:6px}
-.page h1{font-weight:800;font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
-.page h2{font-weight:800;font-size:23px;margin:32px 0 6px;letter-spacing:-.01em}
-.page .intro{font-size:19px;color:var(--soft)}
-.page ul{padding-left:1.2em}.page li{margin:6px 0}
-.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
-.next a{min-height:44px;line-height:44px;font-weight:600}
-footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--fil);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:max(5vw,18px)}
 [hidden]{display:none!important}
-@media(max-width:760px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.fig{height:330px;min-height:290px;order:2}.cta{padding-bottom:8px}.card.star{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:10;background:var(--tinta);color:#fff}
+nav.top .wrap{display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;min-height:64px}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-weight:800;font-stretch:80%;font-size:23px;letter-spacing:-.01em;padding:8px 0}
+.marca svg{width:30px;height:30px;flex:none}
+nav.top a.l{text-decoration:none;font-size:16px;color:var(--menta);padding:10px 0}
+nav.top a.l:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+/* hero */
+.hero{background:var(--placa);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:clamp(36px,6vw,84px)}
+.nombre{position:relative;margin:0;font-weight:800;font-stretch:75%;font-size:clamp(104px,15.5vw,232px);line-height:.8;letter-spacing:-.035em}
+.nombre .capas{display:block;color:transparent;background:repeating-linear-gradient(to bottom,var(--menta) 0 5px,#8fd0bd 5px 6.5px);-webkit-background-clip:text;background-clip:text;padding-bottom:.02em}
+.nombre .capas+.capas{background:repeating-linear-gradient(to bottom,#fff 0 5px,#b9ddd3 5px 6.5px);-webkit-background-clip:text;background-clip:text}
+.boquilla{position:absolute;left:-2%;right:-2%;height:3px;background:var(--fil);bottom:0;opacity:0;pointer-events:none;box-shadow:0 0 18px 2px rgba(255,106,43,.55)}
+.boquilla::after{content:"";position:absolute;right:12%;top:-15px;width:16px;height:15px;background:var(--fil);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.hero .bajada{font-size:clamp(21px,2vw,26px);line-height:1.3;font-weight:600;max-width:22em;margin:28px 0 12px;text-wrap:balance}
+.hero p.txt{color:var(--menta);max-width:34em;margin:0 0 26px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent}
+.btn.fil{background:var(--fil);color:#1d0a02}
+.btn.fil:hover{background:#ff8550}
+.btn.borde{border-color:var(--menta2);color:#fff}
+.btn.borde:hover{border-color:#fff}
+.mesa{position:relative;padding-bottom:12%}
+.ventana{margin:0;border-radius:12px;overflow:hidden;background:#0d1214;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.ventana img{width:100%}
+.mesa .grande{width:100%}
+.mesa .chica{position:absolute;width:44%;left:-8%;bottom:0;border-color:rgba(255,255,255,.25)}
+.mesa .cel{position:absolute;width:21%;right:-3%;bottom:-2%;border-radius:22px;border:5px solid #061a19}
+.nota-real{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--menta);margin-top:14px}
+.nota-real::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--fil);flex:none}
+
+/* sections */
+.sec{padding-block:clamp(48px,7vw,104px)}
+.sec h2{font-weight:800;font-stretch:82%;font-size:clamp(38px,5.4vw,68px);line-height:.95;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+.sec .lead{max-width:40em;color:var(--suave);font-size:19px;margin:0 0 40px}
+
+/* estrella: Cults Studio */
+.estrella{background:var(--tinta);color:#fff;border-radius:20px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);overflow:hidden}
+.estrella .info{padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:14px}
+.estrella h3{font-weight:800;font-stretch:80%;font-size:clamp(38px,4vw,56px);line-height:.95;letter-spacing:-.02em;margin:0}
+.estrella .info p{margin:0;color:var(--menta)}
+.estrella ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.estrella li{padding-left:22px;position:relative;color:#e4f4ef}
+.estrella li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:3px;background:var(--fil)}
+.estrella .info .btn{align-self:flex-start;margin-top:auto}
+.galeria{background:#0d1214;display:flex;flex-direction:column}
+.galeria .vista{flex:1;display:flex;align-items:flex-start}
+.galeria .vista img{width:100%}
+.pestanas{display:flex;flex-wrap:wrap;gap:6px;padding:12px;background:#0a1416;border-top:1px solid rgba(255,255,255,.08)}
+.pestanas button{font:600 15px Bricolage,system-ui,sans-serif;color:var(--menta);background:transparent;border:1.5px solid rgba(189,235,221,.3);border-radius:999px;min-height:40px;padding:0 15px;cursor:pointer}
+.pestanas button[aria-selected=true]{background:var(--menta);color:var(--tinta);border-color:var(--menta)}
+.pie{font-size:14px;color:var(--suave);margin:12px 0 0}
+.estrella .pie{color:#9cc0b6;margin:0;padding:0 12px 12px;background:#0a1416}
+
+/* grupos de apps */
+.grupo{margin-top:clamp(56px,7vw,92px)}
+.grupo h3.g{line-height:1.1;font-weight:800;font-stretch:85%;font-size:30px;letter-spacing:-.015em;margin:0 0 6px}
+.grupo p.g{margin:0 0 24px;color:var(--suave);max-width:40em}
+.fila{display:grid;gap:22px}
+.fila.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fila.tres{grid-template-columns:1.05fr .7fr 1.25fr}
+.fila.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.app{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.app .foto{border-radius:14px;overflow:hidden;background:#0d1214;aspect-ratio:16/10;border:1px solid var(--linea)}
+.app .foto img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.app.cel .foto{aspect-ratio:9/14;background:#f5f5f3}
+.app.cel .foto img{object-position:top center}
+.app .t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px}
+.app b{font-weight:800;font-size:24px;letter-spacing:-.015em;line-height:1.15}
+.app span.d{color:var(--suave);margin-top:4px;font-size:16px;line-height:1.45}
+.app:hover b{text-decoration:underline;text-decoration-color:var(--fil);text-decoration-thickness:3px;text-underline-offset:5px}
+.app .foto img{transition:transform .35s ease}
+.app:hover .foto img{transform:scale(1.025)}
+.estado{flex:none;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.estado.real{background:#d3efe6;color:#0b3633}
+.estado.ej{background:#e3ece9;color:#33504b}
+.estado.anim{background:#ffe1d3;color:#7a2a06}
+.fila.cuatro .app b{font-size:20px}
+
+/* contacto */
+.contacto{background:var(--placa);color:#fff}
+.contacto .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:end;padding-block:clamp(48px,6vw,88px)}
+.contacto h2{font-weight:800;font-stretch:80%;font-size:clamp(40px,5.4vw,70px);line-height:.95;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.contacto p{color:var(--menta);margin:0 0 12px;max-width:34em}
+
+/* páginas de cada app */
+.cab{background:var(--placa);color:#fff;padding-block:28px clamp(30px,4vw,52px)}
+.cab .volver{display:inline-flex;min-height:44px;align-items:center;color:var(--menta);font-size:15px}
+.cab h1{font-weight:800;font-stretch:86%;font-size:clamp(38px,5.4vw,72px);line-height:.95;letter-spacing:-.022em;margin:14px 0 14px;max-width:15em;text-wrap:balance}
+.cab .intro{font-size:20px;line-height:1.45;color:var(--menta);max-width:36em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--placa2);color:var(--menta)}
+.chip.f{background:var(--fil);color:#1d0a02}
+.capturas{padding-top:clamp(28px,4vw,48px)}
+.capturas .principal{margin:0;border-radius:14px;overflow:hidden;background:#0d1214;border:1px solid var(--linea)}
+.capturas .principal img{width:100%}
+.capturas.cel{float:left;width:380px;margin-right:56px;margin-bottom:24px}
+.capturas.cel .principal{background:#f5f5f3}
+.capturas.cel+.texto{overflow:hidden;max-width:none}
+.sig{clear:both}
+.miniaturas{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.miniaturas button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;width:132px;background:#0d1214;cursor:pointer}
+.miniaturas button[aria-pressed=true]{border-color:var(--fil)}
+.miniaturas img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.texto{max-width:700px;padding-block:clamp(28px,4vw,48px) 0}
+.texto h2{font-weight:800;font-size:27px;letter-spacing:-.015em;line-height:1.15;margin:36px 0 8px}
+.texto h2:first-child{margin-top:0}
+.texto ul{padding-left:1.2em}.texto li{margin:7px 0}
+.idea{margin:36px 0 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:start;padding:18px;border-radius:14px;background:#dcebe6}
+.idea video{width:100%;aspect-ratio:9/16;border-radius:10px;background:var(--placa);display:block}
+.idea figcaption{font-size:15px;color:var(--suave)}
+.idea figcaption b{display:block;color:var(--grafito);font-size:17px;margin-bottom:4px}
+.pendiente{margin-top:clamp(28px,4vw,48px);padding:22px;border-radius:14px;border:2px dashed var(--menta2);max-width:700px;color:var(--suave)}
+.pendiente b{color:var(--grafito)}
+.sig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin:48px 0 clamp(48px,6vw,88px);padding-top:18px;border-top:1px solid var(--linea);max-width:700px}
+.sig a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+
+footer{background:var(--tinta);color:var(--menta);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:26px}
+
+/* the one moving moment: the name prints layer by layer on the first visit */
+@media (prefers-reduced-motion:no-preference){
+  .imprime .capas{animation:imprime 1.5s steps(26,end) both}
+  .imprime .boquilla{animation:boquilla 1.5s steps(26,end) both}
+  @keyframes imprime{from{clip-path:inset(100% -5% 0 -5%)}to{clip-path:inset(0 -5% 0 -5%)}}
+  @keyframes boquilla{0%{bottom:0;opacity:1}92%{opacity:1}100%{bottom:100%;opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.app .foto img{transition:none}.app:hover .foto img{transform:none}}
+
+@media (max-width:980px){
+  .hero .wrap,.estrella,.contacto .wrap{grid-template-columns:minmax(0,1fr)}
+  .mesa{padding-bottom:16%;margin-top:8px}
+  .mesa .chica{left:0}
+  .fila.tres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fila.tres .app:first-child{grid-column:1/-1}
+  .fila.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  nav.top .wrap{gap:0 18px}
+  nav.top a.l{font-size:15px}
+  nav.top .lg{display:none}
+  .marca{font-size:21px}
+  .nombre{font-size:33vw}
+  .fila.dos,.fila.tres,.fila.cuatro{grid-template-columns:minmax(0,1fr)}
+  .app.cel .foto{aspect-ratio:9/12}
+  .idea{grid-template-columns:minmax(0,1fr)}
+  .capturas.cel{float:none;width:auto;max-width:380px;margin-right:0}
+  .idea video{max-width:240px}
+  .miniaturas button{width:96px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-cults" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="30" height="34" rx="4"/><path d="M12 18h18M12 25h18M12 32h11"/><path d="M38 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/></symbol>
-  <symbol id="i-sculpt" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34c-3-9 3-20 13-21 10-1 17 7 15 16-2 8-12 12-19 10-4-1-7-2-9-5z"/><path d="M16 27l6-4 6 3 5-5M22 23l1 9"/></symbol>
-  <symbol id="i-molde" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h16v26H6zM26 12h16v26H26z"/><path d="M22 20c-4 0-6 3-6 5s2 5 6 5M26 20c4 0 6 3 6 5s-2 5-6 5"/><path d="M14 6v6M34 6v6"/></symbol>
-  <symbol id="i-forro" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="5" width="24" height="38" rx="7"/><rect x="17" y="11" width="14" height="22" rx="3"/><path d="M19 38h10"/></symbol>
-  <symbol id="i-aero" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32h40v-5l-7-2-6-7H17l-6 7-7 2z"/><circle cx="13" cy="33" r="4"/><circle cx="35" cy="33" r="4"/><path d="M33 13h11M38 13v6"/></symbol>
-  <symbol id="i-panel" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 34a16 16 0 1 1 32 0"/><path d="M24 34l8-10"/><circle cx="24" cy="34" r="3" fill="currentColor"/><path d="M8 40h32"/></symbol>
-  <symbol id="i-ancla" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="9" r="4"/><path d="M24 13v28M16 20h16M8 28c0 8 7 13 16 13s16-5 16-13M8 28l-2 4M40 28l2 4"/></symbol>
-  <symbol id="i-caja" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l16 8v20l-16 8-16-8V14z"/><path d="M8 14l16 8 16-8M24 22v20"/></symbol>
-  <symbol id="i-wear" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6l-11 6 4 9 5-2v23h18V19l5 2 4-9-11-6c-1 4-4 6-7 6s-6-2-7-6z"/></symbol>
-  <symbol id="i-juego" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 8l18 14"/><path d="M11 19v22h26V19"/><path d="M20 41V30h8v11"/><path d="M15 25h4M29 25h4"/></symbol>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#ff6a2b"/><g fill="#062321"><rect x="7" y="9" width="18" height="2.4" rx="1"/><rect x="7" y="13.4" width="18" height="2.4" rx="1"/><rect x="7" y="17.8" width="18" height="2.4" rx="1"/><rect x="7" y="22.2" width="11" height="2.4" rx="1"/></g></symbol>
 </svg>
 
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#inicio">Vart3des</a>
-  <a href="#apps">Apps</a>
-  <a href="#por-que">Por qué las hago</a>
-  <a href="#sobre-mi">Sobre mí</a>
+<nav class="top" aria-label="Principal"><div class="wrap">
+  <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#logo"/></svg>Rolo Lab</a>
+  <a class="l" href="#apps">Apps</a>
+  <a class="l" href="#por-que">Por qué<span class="lg"> las hago</span></a>
+  <a class="l" href="#sobre-mi">Contacto</a>
 </div></nav>
 
 <main>
 <section data-view="inicio">
-  <header class="band hero"><div class="wrap">
+  <header class="hero"><div class="wrap">
     <div>
-      <h1>Apps que nacieron en mi taller 3D</h1>
-      <p>Soy de Bogotá, modelo en 3D y vendo mis modelos en Cults3D como Vart3des. Casi todo lo que hay aquí salió de un problema de mi propio trabajo. Si tienes un negocio y quieres una herramienta así hecha a tu medida, escríbeme.</p>
-      <ul class="stats"><li><b>10</b>proyectos</li><li><b>5</b>herramientas 3D</li><li><b>1</b>juego en camino</li></ul>
-      <div class="cta"><a class="btn main" href="#apps">Ver las apps</a><a class="btn ghost" href="#sobre-mi">Contacto</a></div>
+      <h1 class="nombre" id="nombre"><span class="capas">Rolo</span><span class="capas">Lab</span><span class="boquilla" aria-hidden="true"></span></h1>
+      <p class="bajada">Apps y herramientas para impresión 3D, hechas en Bogotá.</p>
+      <p class="txt">Modelo en 3D, vendo en Cults3D como Vart3des y construyo las apps que mi taller necesita. Lo que ves aquí son capturas de las apps funcionando, no maquetas.</p>
+      <div class="acciones"><a class="btn fil" href="#apps">Ver las apps</a><a class="btn borde" href="#sobre-mi">Hagamos la tuya</a></div>
     </div>
-    <div class="fig" aria-hidden="true"><svg id="sculpt"></svg></div>
+    <div>
+      <div class="mesa">
+        <figure class="ventana grande"><img src="media/capturas/cults-inicio.webp" width="1440" height="900" alt="Pantalla de inicio de Cults Studio con ingresos, ventas, descargas y una gráfica de ingresos por día"></figure>
+        <figure class="ventana chica"><img src="media/capturas/contramolde3d.webp" width="1440" height="900" alt="Contramolde3D con un modelo cargado y su molde de silicona generado"></figure>
+        <figure class="ventana cel"><img src="media/capturas/panel-conductor.webp" width="824" height="1830" alt="Panel Conductor en un celular mostrando la ganancia neta del día por app"></figure>
+      </div>
+      <p class="nota-real">Capturas reales de Cults Studio, Contramolde3D y Panel Conductor, con datos de ejemplo.</p>
+    </div>
   </div></header>
 
-  <section class="band" id="apps"><div class="wrap">
-    <h2 class="sec">Mis apps y proyectos</h2>
-    <p class="lead">Herramientas para creadores 3D, apps para el día a día y un juego. Toca cualquiera para ver qué hace y en qué va.</p>
-    <div class="chips" role="group" aria-label="Filtrar por tipo">
-      <button type="button" id="f-todas" data-f="todas" aria-pressed="true">Todas</button>
-      <button type="button" id="f-3d" data-f="3d" aria-pressed="false">Para creadores 3D</button>
-      <button type="button" id="f-dia" data-f="dia" aria-pressed="false">Día a día y negocio</button>
-      <button type="button" id="f-juego" data-f="juego" aria-pressed="false">Juegos</button>
+  <section class="sec" id="apps"><div class="wrap">
+    <h2>Lo que sale del laboratorio</h2>
+    <p class="lead">Primero lo que más vale. Toca cualquiera para ver más capturas y qué hace.</p>
+
+    <article class="estrella">
+      <div class="info">
+        <h3>Cults Studio</h3>
+        <p>Mi proyecto principal. Ayuda a cualquier creador de Cults3D a vender más: escribe descripciones que cuentan una historia, arma el plan de la semana y te dice qué diseñar después.</p>
+        <ul>
+          <li>Redactor que cambia el tono según la pieza y el comprador</li>
+          <li>Radar de lo que se está vendiendo en Cults3D</li>
+          <li>Plan semanal, ingresos, logros y redes en un solo lugar</li>
+          <li>Versión gratis y versión Pro</li>
+        </ul>
+        <a class="btn fil" href="#cults-studio">Ver Cults Studio</a>
+      </div>
+      <div class="galeria">
+        <div class="vista"><img id="cs-img" src="media/capturas/cults-inicio.webp" width="1440" height="900" alt="Cults Studio: resumen de la tienda"></div>
+        <div class="pestanas" role="tablist" aria-label="Pantallas de Cults Studio">
+          <button type="button" role="tab" aria-selected="true" data-src="media/capturas/cults-inicio.webp" data-alt="Cults Studio: resumen de la tienda">Resumen</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/capturas/cults-plan.webp" data-alt="Cults Studio: plan de la semana">Plan semanal</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/capturas/cults-redactor.webp" data-alt="Cults Studio: redactor de descripciones">Redactor</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/capturas/cults-radar.webp" data-alt="Cults Studio: radar de tendencias">Radar</button>
+          <button type="button" role="tab" aria-selected="false" data-src="media/capturas/cults-ingresos.webp" data-alt="Cults Studio: ingresos">Ingresos</button>
+        </div>
+        <p class="pie">Capturas reales de la app en modo demo: los números son datos de ejemplo.</p>
+      </div>
+    </article>
+
+    <div class="grupo">
+      <h3 class="g">Para el taller 3D</h3>
+      <p class="g">Le subes tu modelo y te devuelve la pieza lista para imprimir.</p>
+      <div class="fila dos">
+        <a class="app" href="#contramolde3d"><div class="foto"><img src="media/capturas/contramolde3d.webp" width="1440" height="900" loading="lazy" alt="Contramolde3D generando el molde de un modelo"></div><div class="t"><b>Contramolde3D</b><span class="estado real">Captura real</span></div><span class="d">Del modelo 3D al molde madre imprimible, para sacar copias en silicona.</span></a>
+        <a class="app" href="#forro-studio"><div class="foto"><img src="media/capturas/forro-studio.webp" width="1440" height="900" loading="lazy" alt="Forro Studio mostrando un forro de TPU sobre una pieza escaneada"></div><div class="t"><b>Forro Studio</b><span class="estado real">Captura real</span></div><span class="d">Forros de TPU tipo forro de celular, a la medida de cualquier pieza.</span></a>
+      </div>
     </div>
-    <div class="grid" id="grid">
-      <a class="card star" data-cat="3d" href="#cults-studio"><svg><use href="#i-cults"/></svg><b>Cults Studio</b><span class="d">Mi proyecto principal: ayuda a cualquier creador de Cults3D a vender más, con descripciones que cuentan una historia sobre cada modelo.</span><span class="tags"><span class="tag">Windows</span><span class="tag">Android</span><span class="tag">Gratis y Pro</span></span></a>
-      <a class="card" data-cat="3d" href="#sculptengine"><svg><use href="#i-sculpt"/></svg><b>SculptEngine</b><span class="d">Escultura digital como si fuera arcilla, con topología dinámica.</span><span class="tags"><span class="tag st">En desarrollo</span><span class="tag">Web</span><span class="tag">Windows</span><span class="tag">Android</span></span></a>
-      <a class="card" data-cat="3d" href="#contramolde3d"><svg><use href="#i-molde"/></svg><b>Contramolde3D</b><span class="d">Del modelo 3D al molde madre imprimible, para sacar copias en silicona.</span><span class="tags"><span class="tag">PC</span></span></a>
-      <a class="card" data-cat="3d" href="#forro-studio"><svg><use href="#i-forro"/></svg><b>Forro Studio</b><span class="d">Forros de TPU tipo forro de celular, a la medida de cualquier pieza.</span><span class="tags"><span class="tag">PC</span></span></a>
-      <a class="card" data-cat="3d" href="#aerofit-studio"><svg><use href="#i-aero"/></svg><b>AeroFit Studio</b><span class="d">Alerones y body kits que se ajustan al escaneo de tu carro.</span><span class="tags"><span class="tag">PC</span></span></a>
-      <a class="card" data-cat="dia" href="#panel-conductor"><svg><use href="#i-panel"/></svg><b>Panel Conductor</b><span class="d">Cuánto llevas hoy y en la semana en Uber y Picap, en tiempo real.</span><span class="tags"><span class="tag">Android</span></span></a>
-      <a class="card" data-cat="dia" href="#ancla"><svg><use href="#i-ancla"/></svg><b>Ancla</b><span class="d">La herramienta que hice para estudiar cómo se mueve el mercado.</span><span class="tags"><span class="tag st">Proyecto personal</span></span></a>
-      <a class="card" data-cat="dia" href="#estudio-de-cajas"><svg><use href="#i-caja"/></svg><b>Estudio de cajas</b><span class="d">Una app web para diseñar cajas de empaque.</span><span class="tags"><span class="tag">Web</span></span></a>
-      <a class="card" data-cat="dia" href="#wearone-app"><svg><use href="#i-wear"/></svg><b>App de WearOne</b><span class="d">Tienda de ropa streetwear con asistente de estilo con IA.</span><span class="tags"><span class="tag st">Prototipo</span><span class="tag">Web</span></span></a>
-      <a class="card" data-cat="juego" href="#vida-real"><svg><use href="#i-juego"/></svg><b>Vida Real</b><span class="d">Un simulador de vida en Bogotá: no todo es lo que decides, también es lo que te tocó.</span><span class="tags"><span class="tag st">En desarrollo</span><span class="tag">Godot</span></span></a>
+
+    <div class="grupo">
+      <h3 class="g">Para el día a día y para negocios</h3>
+      <p class="g">Herramientas que leen datos y te dicen qué está pasando, sin hojas de cálculo.</p>
+      <div class="fila tres">
+        <a class="app" href="#ancla"><div class="foto"><img src="media/capturas/ancla-calculadora.webp" width="1120" height="760" loading="lazy" alt="Ancla mostrando la calculadora"></div><div class="t"><b>Ancla</b><span class="estado real">Captura real</span></div><span class="d">La herramienta que hice para estudiar cómo se mueve el mercado.</span></a>
+        <a class="app cel" href="#panel-conductor"><div class="foto"><img src="media/capturas/panel-conductor.webp" width="824" height="1830" loading="lazy" alt="Panel Conductor mostrando la ganancia del día"></div><div class="t"><b>Panel Conductor</b><span class="estado ej">Datos de ejemplo</span></div><span class="d">Cuánto llevas hoy y en la semana en cada app de transporte.</span></a>
+        <a class="app" href="#estudio-de-cajas"><div class="foto"><img src="media/capturas/estudio-de-cajas.webp" width="1440" height="900" loading="lazy" alt="Estudio de cajas con el troquel de una caja"></div><div class="t"><b>Estudio de cajas</b><span class="estado real">Captura real</span></div><span class="d">Diseña cajas de empaque y saca el troquel listo.</span></a>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <h3 class="g">En el banco de trabajo</h3>
+      <p class="g">Proyectos que van en camino. Donde todavía no hay captura, lo digo.</p>
+      <div class="fila cuatro">
+        <a class="app" href="#sculptengine"><div class="foto"><img src="media/capturas/sculptengine.webp" width="1440" height="900" loading="lazy" alt="SculptEngine con los pinceles de escultura y el inspector"></div><div class="t"><b>SculptEngine</b><span class="estado real">Captura real</span></div><span class="d">Escultura digital como si fuera arcilla.</span></a>
+        <a class="app" href="#aerofit-studio"><div class="foto"><img src="media/capturas/aerofit-animacion.webp" width="720" height="450" loading="lazy" alt="Cuadro de la animación de AeroFit Studio: un alerón naranja sobre el baúl escaneado"></div><div class="t"><b>AeroFit Studio</b><span class="estado anim">Animación</span></div><span class="d">Alerones y body kits que se ajustan al escaneo de tu carro.</span></a>
+        <a class="app" href="#vida-real"><div class="foto"><img src="media/capturas/vida-real-ilustracion.webp" width="720" height="450" loading="lazy" alt="Ilustración de Vida Real: una persona caminando frente a los edificios de Bogotá"></div><div class="t"><b>Vida Real</b><span class="estado anim">Ilustración</span></div><span class="d">Un simulador de vida en Bogotá, hecho en Godot.</span></a>
+        <a class="app" href="#wearone-app"><div class="foto"><img src="media/capturas/wearone.webp" width="1440" height="900" loading="lazy" alt="Editor de la tienda WearOne con la vista previa"></div><div class="t"><b>App de WearOne</b><span class="estado real">Captura real</span></div><span class="d">El editor de la tienda de mi marca de ropa.</span></a>
+      </div>
     </div>
   </div></section>
 
-  <section class="band about"><div class="wrap">
-    <div><h2>¿Necesitas una herramienta así?</h2><p>Hago apps a la medida para negocios que quieren automatizar trabajo repetitivo, como lo hice con mis propias ventas en Cults3D. También hago modelado 3D por encargo.</p></div>
-    <div><p>Cuéntame qué te quita tiempo y lo pensamos juntos.</p><a class="btn main" href="#sobre-mi">Ver contacto</a></div>
+  <section class="contacto"><div class="wrap">
+    <div><h2>¿Tu negocio necesita una herramienta así?</h2><p>Hago apps a la medida para negocios que quieren quitarse trabajo repetitivo, como lo hice con mis ventas en Cults3D. También hago modelado 3D por encargo.</p></div>
+    <div><p>Cuéntame qué te quita tiempo y lo pensamos juntos.</p><a class="btn fil" href="#sobre-mi">Ver contacto</a></div>
   </div></section>
 </section>
 
-<article class="band" data-view="cults-studio" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-cults"/></svg>
-  <span class="tag">Windows</span> <span class="tag">Android</span> <span class="tag">Gratis y Pro</span>
-  <h1>Cults Studio: vende más en Cults3D sin escribir cada descripción a mano</h1>
-  <p class="intro">Cults Studio es mi proyecto principal. Es una app para Windows y Android que ayuda a cualquier creador de Cults3D, no solo a mí, a sacarle más ventas a su cuenta.</p>
-  <figure class="demo"><video src="media/2_cults_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>Para qué la estoy haciendo</h2>
-  <ul>
-    <li>Que escriba la descripción de cada modelo como lo haría un buen vendedor: hablando de ese modelo en concreto, con historia y nostalgia. Si es un personaje conocido, contando algo de la serie o la película donde aparece.</li>
-    <li>Que cambie el tono según la pieza (un personaje, una máscara, una pieza de carro) y según quién la compraría, para que las publicaciones no suenen todas iguales.</li>
-    <li>Que funcione con IA gratuita: escoge la mejor opción gratis y, si una falla, pasa a otra.</li>
-    <li>Que revise lo nuevo en Cults3D y dé ideas de diseños que pueden vender.</li>
-  </ul>
-  <h2>Segura con tu cuenta</h2>
-  <p>La diseñé para que nunca pueda retirar dinero ni borrar tu cuenta de Cults3D.</p>
-  <h2>Gratis y Pro</h2>
-  <p>Tiene una versión gratis y una versión Pro con licencia, que se puede pagar con tarjeta desde cualquier país.</p>
-  <h2>Lo que viene</h2>
-  <p>Conectar los Clans de Cults3D, las suscripciones de los creadores, y programar publicaciones en Pinterest y después en TikTok y Reels.</p>
-  <div class="next"><a href="#apps">Todas las apps</a><a href="#sculptengine">Siguiente: SculptEngine</a></div>
-</div></article>
+<article data-view="cults-studio" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Cults Studio: vende más en Cults3D sin escribir cada descripción a mano</h1>
+    <p class="intro">Mi proyecto principal: una app para Windows y Android que ayuda a cualquier creador de Cults3D, no solo a mí, a sacarle más ventas a su cuenta.</p>
+    <div class="chips"><span class="chip">Windows</span><span class="chip">Android</span><span class="chip f">Gratis y Pro</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas" data-galeria>
+      <figure class="principal"><img src="media/capturas/cults-inicio.webp" width="1440" height="900" alt="Cults Studio: resumen de la tienda"></figure>
+      <div class="miniaturas">
+        <button type="button" aria-pressed="true" data-src="media/capturas/cults-inicio.webp" aria-label="Resumen"><img src="media/capturas/cults-inicio.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-plan.webp" aria-label="Plan semanal"><img src="media/capturas/cults-plan.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-modelos.webp" aria-label="Modelos"><img src="media/capturas/cults-modelos.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-redactor.webp" aria-label="Redactor"><img src="media/capturas/cults-redactor.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-radar.webp" aria-label="Radar"><img src="media/capturas/cults-radar.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-ingresos.webp" aria-label="Ingresos"><img src="media/capturas/cults-ingresos.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/cults-redes.webp" aria-label="Redes"><img src="media/capturas/cults-redes.webp" alt="" loading="lazy"></button>
+      </div>
+      <p class="pie">Capturas reales de Cults Studio en modo demo: los números son datos de ejemplo.</p>
+    </div>
+    <div class="texto">
+      <h2>Para qué la hice</h2>
+      <ul>
+        <li>Que escriba la descripción de cada modelo como lo haría un buen vendedor: hablando de ese modelo en concreto, con historia y nostalgia. Si es un personaje conocido, contando algo de la serie o la película donde aparece.</li>
+        <li>Que cambie el tono según la pieza (un personaje, una máscara, una pieza de carro) y según quién la compraría, para que las publicaciones no suenen todas iguales.</li>
+        <li>Que funcione con IA gratuita: escoge la mejor opción gratis y, si una falla, pasa a otra.</li>
+        <li>Que revise lo nuevo en Cults3D y dé ideas de diseños que pueden vender.</li>
+      </ul>
+      <h2>Segura con tu cuenta</h2>
+      <p>La diseñé para que nunca pueda retirar dinero ni borrar tu cuenta de Cults3D.</p>
+      <h2>Gratis y Pro</h2>
+      <p>Tiene una versión gratis y una versión Pro con licencia, que se puede pagar con tarjeta desde cualquier país.</p>
+      <h2>Lo que viene</h2>
+      <p>Conectar los Clans de Cults3D, las suscripciones de los creadores, y programar publicaciones en Pinterest y después en TikTok y Reels.</p>
+      <figure class="idea"><video src="media/2_cults_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes. No es una grabación de la pantalla: para eso están las capturas de arriba.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#apps">Todas las apps</a><a href="#contramolde3d">Siguiente: Contramolde3D</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="sculptengine" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-sculpt"/></svg>
-  <span class="tag st">En desarrollo</span> <span class="tag">Web</span> <span class="tag">Windows</span> <span class="tag">Android</span>
-  <h1>SculptEngine: esculpir como si fuera arcilla</h1>
-  <p class="intro">SculptEngine es un programa de escultura digital para modelado orgánico, pensado para trabajar como con arcilla virtual.</p>
-  <figure class="demo"><video src="media/5_sculptengine.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>Qué tiene</h2>
-  <ul>
-    <li>Pinceles de arcilla (Clay) y de agarre (Grab).</li>
-    <li>Topología dinámica: mientras esculpes, divide las aristas largas y une las muy cortas, para que la malla tenga detalle donde lo necesitas.</li>
-    <li>Sombreado suave, sin manchas negras en la malla.</li>
-    <li>Corre en el navegador y se empaqueta como .exe portable para Windows y como .apk para Android.</li>
-  </ul>
-  <p>Está hecho con C++, TypeScript, React y Three.js. El código está en <a href="https://github.com/vartedes/sculpte">mi GitHub</a>.</p>
-  <div class="next"><a href="#cults-studio">Anterior: Cults Studio</a><a href="#contramolde3d">Siguiente: Contramolde3D</a></div>
-</div></article>
+<article data-view="contramolde3d" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Contramolde3D: copias en silicona sin desperdiciar material</h1>
+    <p class="intro">Le subes el modelo 3D y genera el contramolde, o molde madre, para imprimirlo en 3D y vaciar la silicona.</p>
+    <div class="chips"><span class="chip">PC</span><span class="chip">Web</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas">
+      <figure class="principal"><img src="media/capturas/contramolde3d.webp" width="1440" height="900" alt="Contramolde3D con uno de mis modelos y su molde generado, con volumen y peso de silicona"></figure>
+      <p class="pie">Captura real de la versión web con uno de mis modelos: calcula el molde, el volumen y los gramos de silicona.</p>
+    </div>
+    <div class="texto">
+      <h2>Por qué contramolde</h2>
+      <p>Con un molde madre impreso a la medida gastas solo la silicona necesaria, y la copia sale con el máximo detalle con el menor esfuerzo posible.</p>
+      <p>Lo que aprendí haciéndola lo usé después en Forro Studio.</p>
+      <figure class="idea"><video src="media/6_contramolde3d.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#cults-studio">Anterior: Cults Studio</a><a href="#forro-studio">Siguiente: Forro Studio</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="contramolde3d" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-molde"/></svg>
-  <span class="tag">PC</span>
-  <h1>Contramolde3D: copias en silicona sin desperdiciar material</h1>
-  <p class="intro">Contramolde3D sirve para sacar copias de un diseño. Le subes el modelo 3D y genera el contramolde, o molde madre, para imprimirlo en 3D y vaciar la silicona.</p>
-  <figure class="demo"><video src="media/6_contramolde3d.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>Por qué contramolde</h2>
-  <p>Con un molde madre impreso a la medida gastas solo la silicona necesaria, y la copia sale con el máximo detalle con el menor esfuerzo posible.</p>
-  <p>Lo que aprendí haciéndola lo usé después en Forro Studio.</p>
-  <div class="next"><a href="#sculptengine">Anterior: SculptEngine</a><a href="#forro-studio">Siguiente: Forro Studio</a></div>
-</div></article>
+<article data-view="forro-studio" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Forro Studio: un forro a la medida para cualquier pieza</h1>
+    <p class="intro">Toma el STL de una pieza y genera un forro tipo forro de celular, para imprimir en TPU.</p>
+    <div class="chips"><span class="chip">PC</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas">
+      <figure class="principal"><img src="media/capturas/forro-studio.webp" width="1440" height="900" alt="Visor de Forro Studio con un forro de TPU sobre una pieza escaneada y sus medidas"></figure>
+      <p class="pie">Captura real del visor de Forro Studio con un forro generado sobre una pieza escaneada.</p>
+    </div>
+    <div class="texto">
+      <h2>Cómo está pensada</h2>
+      <ul>
+        <li>Dos modos: uno para placas y piezas tipo celular, y otro para cualquier forma.</li>
+        <li>Pule el modelo, decide sola cuál es la cara de la abertura y le hace un reborde limpio alrededor.</li>
+        <li>Agrega textura de agarre y recortes.</li>
+        <li>Tiene una opción de simetría para corregir piezas que salen chuecas por el escaneo.</li>
+        <li>Entrega el forro listo para imprimir con boquilla de 0,4 mm.</li>
+      </ul>
+      <figure class="idea"><video src="media/4_forro_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#contramolde3d">Anterior: Contramolde3D</a><a href="#aerofit-studio">Siguiente: AeroFit Studio</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="forro-studio" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-forro"/></svg>
-  <span class="tag">PC</span>
-  <h1>Forro Studio: un forro a la medida para cualquier pieza</h1>
-  <p class="intro">Forro Studio toma el STL de una pieza y genera un forro tipo forro de celular, para imprimir en TPU.</p>
-  <figure class="demo"><video src="media/4_forro_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>Cómo está pensada</h2>
-  <ul>
-    <li>Dos modos: uno para placas y piezas tipo celular, y otro para cualquier forma.</li>
-    <li>Pule el modelo, decide sola cuál es la cara de la abertura y le hace un reborde limpio alrededor.</li>
-    <li>Agrega textura de agarre y recortes.</li>
-    <li>Tiene una opción de simetría para corregir piezas que salen chuecas por el escaneo.</li>
-    <li>Entrega el forro listo para imprimir con boquilla de 0,4 mm.</li>
-  </ul>
-  <div class="next"><a href="#contramolde3d">Anterior: Contramolde3D</a><a href="#aerofit-studio">Siguiente: AeroFit Studio</a></div>
-</div></article>
+<article data-view="aerofit-studio" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>AeroFit Studio: alerones hechos para tu carro</h1>
+    <p class="intro">Una app de PC: le subes el escaneo en STL de tu carro y genera alerones y body kits que se ajustan a esa carrocería.</p>
+    <div class="chips"><span class="chip">PC</span><span class="chip f">En desarrollo</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="pendiente"><b>Capturas en camino.</b> Mientras tanto, abajo está la animación de la idea.</div>
+    <div class="texto">
+      <h2>De dónde salió</h2>
+      <p>Nació del alerón tipo cola de pato (ducktail) que diseñé para un BMW E46 a partir de un escaneo del baúl. La idea es que la app haga ese trabajo sola, con piezas exactas y estilizadas: puntas delgadas que siguen la línea del carro y se ensanchan hacia el centro.</p>
+      <p>Los renders 3D te muestran cómo se vería la pieza en tu carro antes de imprimirla.</p>
+      <figure class="idea"><video src="media/3_aerofit_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#forro-studio">Anterior: Forro Studio</a><a href="#panel-conductor">Siguiente: Panel Conductor</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="aerofit-studio" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-aero"/></svg>
-  <span class="tag">PC</span>
-  <h1>AeroFit Studio: alerones hechos para tu carro</h1>
-  <p class="intro">AeroFit Studio es una app de PC: le subes el escaneo en STL de tu carro y genera alerones y body kits que se ajustan a esa carrocería.</p>
-  <figure class="demo"><video src="media/3_aerofit_studio.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>De dónde salió</h2>
-  <p>Nació del alerón tipo cola de pato (ducktail) que diseñé para un BMW E46 a partir de un escaneo del baúl. La idea es que la app haga ese trabajo sola, con piezas exactas y estilizadas: puntas delgadas que siguen la línea del carro y se ensanchan hacia el centro.</p>
-  <p>Los renders 3D te muestran cómo se vería la pieza en tu carro antes de imprimirla.</p>
-  <div class="next"><a href="#forro-studio">Anterior: Forro Studio</a><a href="#panel-conductor">Siguiente: Panel Conductor</a></div>
-</div></article>
+<article data-view="panel-conductor" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Panel Conductor: cuánto llevas hoy, sin anotar nada</h1>
+    <p class="intro">Una app Android para conductores. Lee Uber y Picap mientras trabajas y te muestra en tiempo real cuánto llevas hoy y en la semana, por app y en total.</p>
+    <div class="chips"><span class="chip">Android</span><span class="chip">Web</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas cel">
+      <figure class="principal"><img src="media/capturas/panel-conductor.webp" width="824" height="1830" alt="Panel Conductor: ganancia neta del día, servicios, kilómetros y ganancia por app"></figure>
+      <p class="pie">Captura real de la versión web, con viajes de ejemplo.</p>
+    </div>
+    <div class="texto">
+      <h2>Qué hace</h2>
+      <ul>
+        <li><b>Hoy y semana:</b> el total de cada app, los saldos de billetera y Pica$h, tus gastos y lo que te queda.</li>
+        <li><b>Jornada:</b> cuenta los kilómetros con el GPS, aunque la pantalla esté apagada.</li>
+        <li><b>Viajes:</b> los viajes y ofertas que detecta, y viajes manuales para InDriver por ahora.</li>
+        <li><b>Calcular:</b> te dice si un viaje vale la pena según tus costos y tu meta por kilómetro.</li>
+      </ul>
+      <h2>Tus datos son tuyos</h2>
+      <p>Solo lee la pantalla: no toca ni acepta nada, y los datos se quedan en tu celular.</p>
+      <p>El APK está en la sección Releases de <a href="https://github.com/vartedes/panel-conductor">su repositorio en GitHub</a>.</p>
+      <figure class="idea"><video src="media/1_panel_conductor.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#aerofit-studio">Anterior: AeroFit Studio</a><a href="#ancla">Siguiente: Ancla</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="panel-conductor" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-panel"/></svg>
-  <span class="tag">Android</span>
-  <h1>Panel Conductor: cuánto llevas hoy, sin anotar nada</h1>
-  <p class="intro">Panel Conductor es una app Android para conductores. Lee Uber y Picap mientras trabajas y te muestra en tiempo real cuánto llevas hoy y en la semana, por app y en total.</p>
-  <figure class="demo"><video src="media/1_panel_conductor.mp4" controls muted playsinline preload="metadata"></video><figcaption>Demostración simulada: la animación muestra la idea de la app, no es una grabación de la pantalla.</figcaption></figure>
-  <h2>Qué hace</h2>
-  <ul>
-    <li><b>Hoy y semana:</b> el total de cada app, los saldos de billetera y Pica$h, tus gastos y lo que te queda.</li>
-    <li><b>Jornada:</b> cuenta los kilómetros con el GPS, aunque la pantalla esté apagada.</li>
-    <li><b>Viajes:</b> los viajes y ofertas que detecta, y viajes manuales para InDriver por ahora.</li>
-    <li><b>Calcular:</b> te dice si un viaje vale la pena según tus costos y tu meta por kilómetro.</li>
-  </ul>
-  <h2>Tus datos son tuyos</h2>
-  <p>Solo lee la pantalla: no toca ni acepta nada, y los datos se quedan en tu celular.</p>
-  <p>El APK está en la sección Releases de <a href="https://github.com/vartedes/panel-conductor">su repositorio en GitHub</a>.</p>
-  <div class="next"><a href="#aerofit-studio">Anterior: AeroFit Studio</a><a href="#ancla">Siguiente: Ancla</a></div>
-</div></article>
+<article data-view="ancla" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Ancla: la herramienta que hice para leer el mercado</h1>
+    <p class="intro">Ancla nació como una herramienta para mí. La hice para estudiar cómo fluctúa el mercado.</p>
+    <div class="chips"><span class="chip f">Proyecto personal</span><span class="chip">PC</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas" data-galeria>
+      <figure class="principal"><img src="media/capturas/ancla-calculadora.webp" width="1120" height="760" alt="Ancla: calculadora"></figure>
+      <div class="miniaturas">
+        <button type="button" aria-pressed="true" data-src="media/capturas/ancla-calculadora.webp" aria-label="Calculadora"><img src="media/capturas/ancla-calculadora.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/ancla-alerta.webp" aria-label="Calculadora con alerta"><img src="media/capturas/ancla-alerta.webp" alt="" loading="lazy"></button>
+        <button type="button" aria-pressed="false" data-src="media/capturas/ancla-escaner.webp" aria-label="Escáner"><img src="media/capturas/ancla-escaner.webp" alt="" loading="lazy"></button>
+      </div>
+      <p class="pie">Capturas reales de Ancla en mi PC.</p>
+    </div>
+    <div class="texto">
+      <p>No la muestro como una forma de hacer plata ni prometo resultados: el mercado no se deja predecir con certeza. La muestro porque es un buen ejemplo de lo que sé construir: una herramienta que toma datos y los analiza para darte una lectura rápida.</p>
+      <p>Si tu negocio necesita algo parecido, como un panel que lea tus datos y te diga qué está pasando, puedo hacerte uno a tu medida.</p>
+    </div>
+    <div class="sig"><a href="#panel-conductor">Anterior: Panel Conductor</a><a href="#sculptengine">Siguiente: SculptEngine</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="ancla" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-ancla"/></svg>
-  <span class="tag st">Proyecto personal</span>
-  <h1>Ancla: la herramienta que hice para leer el mercado</h1>
-  <p class="intro">Ancla nació como una herramienta para mí. La hice para tratar de predecir cómo iba a fluctuar el mercado y ganar algo con eso.</p>
-  <p>No la muestro como una forma de hacer plata ni prometo resultados: el mercado no se deja predecir con certeza. La muestro porque es un buen ejemplo de lo que sé construir: una herramienta que toma datos y los analiza para darte una lectura rápida.</p>
-  <p>Trae una calculadora de prueba para ver cómo funciona. Si tu negocio necesita algo parecido, como un panel que lea tus datos y te diga qué está pasando, puedo hacerte uno a tu medida.</p>
-  <div class="next"><a href="#panel-conductor">Anterior: Panel Conductor</a><a href="#estudio-de-cajas">Siguiente: Estudio de cajas</a></div>
-</div></article>
+<article data-view="sculptengine" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>SculptEngine: esculpir como si fuera arcilla</h1>
+    <p class="intro">Un programa de escultura digital para modelado orgánico, pensado para trabajar como con arcilla virtual.</p>
+    <div class="chips"><span class="chip f">En desarrollo</span><span class="chip">Web</span><span class="chip">Windows</span><span class="chip">Android</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas">
+      <figure class="principal"><img src="media/capturas/sculptengine.webp" width="1440" height="900" alt="SculptEngine con los pinceles a la izquierda y las capas, primitivas y fusión booleana a la derecha"></figure>
+      <p class="pie">Captura real de la versión web corriendo en el navegador.</p>
+    </div>
+    <div class="texto">
+      <h2>Qué tiene</h2>
+      <ul>
+        <li>Pinceles de arcilla, suavizar, agarrar, inflar, pellizcar, pliegue, pulir y aplanar.</li>
+        <li>Topología dinámica: mientras esculpes, divide las aristas largas y une las muy cortas, para que la malla tenga detalle donde lo necesitas.</li>
+        <li>Capas, primitivas y fusión booleana para combinar piezas.</li>
+        <li>Corre en el navegador y se empaqueta como .exe portable para Windows y como .apk para Android.</li>
+      </ul>
+      <p>Está hecho con C++, TypeScript, React y Three.js. El código está en <a href="https://github.com/vartedes/sculpte">mi GitHub</a>.</p>
+      <figure class="idea"><video src="media/5_sculptengine.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>La idea en 30 segundos</b>Animación hecha para redes, no es una grabación de la pantalla.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#ancla">Anterior: Ancla</a><a href="#estudio-de-cajas">Siguiente: Estudio de cajas</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="estudio-de-cajas" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-caja"/></svg>
-  <span class="tag">Web</span>
-  <h1>Estudio de cajas</h1>
-  <p class="intro">Estudio de cajas es una app web para diseñar cajas de empaque.</p>
-  <p>Si tienes una marca y necesitas cajas a tu medida, escríbeme.</p>
-  <div class="next"><a href="#ancla">Anterior: Ancla</a><a href="#wearone-app">Siguiente: App de WearOne</a></div>
-</div></article>
+<article data-view="estudio-de-cajas" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Estudio de cajas</h1>
+    <p class="intro">Una app web para diseñar cajas de empaque y sacar el troquel listo.</p>
+    <div class="chips"><span class="chip">Web</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas">
+      <figure class="principal"><img src="media/capturas/estudio-de-cajas.webp" width="1440" height="900" alt="Estudio de cajas mostrando el troquel de una caja"></figure>
+      <p class="pie">Captura real de la app.</p>
+    </div>
+    <div class="texto"><p>Si tienes una marca y necesitas cajas a tu medida, escríbeme.</p></div>
+    <div class="sig"><a href="#sculptengine">Anterior: SculptEngine</a><a href="#wearone-app">Siguiente: App de WearOne</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="wearone-app" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-wear"/></svg>
-  <span class="tag st">Prototipo</span> <span class="tag">Web</span>
-  <h1>App de WearOne: una tienda de ropa con asistente de estilo</h1>
-  <p class="intro">WearOne es mi marca de ropa streetwear. Para ella hice el prototipo de una tienda en línea de estética oscura y urbana.</p>
-  <h2>Qué tiene</h2>
-  <ul>
-    <li>Catálogo, búsqueda y detalle de cada prenda.</li>
-    <li>Carrito, pago y seguimiento de pedidos.</li>
-    <li>Programa de puntos para clientes frecuentes.</li>
-    <li>Un asistente de estilo con IA que recomienda prendas.</li>
-  </ul>
-  <p>Es el tipo de tienda que puedo armar para otras marcas.</p>
-  <div class="next"><a href="#estudio-de-cajas">Anterior: Estudio de cajas</a><a href="#vida-real">Siguiente: Vida Real</a></div>
-</div></article>
+<article data-view="wearone-app" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>App de WearOne: una tienda de ropa que armas tú mismo</h1>
+    <p class="intro">WearOne es mi marca de ropa. Para ella hice un editor: cambias marca, textos, colores y productos, y ves la tienda al instante en computador o celular.</p>
+    <div class="chips"><span class="chip f">Prototipo</span><span class="chip">Web</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="capturas">
+      <figure class="principal"><img src="media/capturas/wearone.webp" width="1440" height="900" alt="Editor de WearOne con los campos a la izquierda y la vista previa de la tienda a la derecha"></figure>
+      <p class="pie">Captura real del editor. Las fotos de las prendas no salen porque se guardan en el navegador donde las cargué.</p>
+    </div>
+    <div class="texto">
+      <h2>Qué tiene</h2>
+      <ul>
+        <li>Catálogo y detalle de cada prenda.</li>
+        <li>Pedido directo por WhatsApp y pago por Nequi o Daviplata.</li>
+        <li>Vista de computador y de celular, y respaldo para no perder lo que armaste.</li>
+        <li>Descarga la tienda como página web lista para publicar.</li>
+      </ul>
+      <p>Es el tipo de tienda que puedo armar para otras marcas.</p>
+    </div>
+    <div class="sig"><a href="#estudio-de-cajas">Anterior: Estudio de cajas</a><a href="#vida-real">Siguiente: Vida Real</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="vida-real" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <svg class="ico"><use href="#i-juego"/></svg>
-  <span class="tag st">En desarrollo</span> <span class="tag">Godot</span>
-  <h1>Vida Real: no todo es lo que decides, también es lo que te tocó</h1>
-  <p class="intro">Vida Real es un juego en 3D que estoy haciendo en Godot. Es un simulador de vida ambientado en Bogotá, empezando por Suba.</p>
-  <figure class="demo"><video src="media/7_vida_real.mp4" controls muted playsinline preload="metadata"></video><figcaption>Ilustración, no es el juego.</figcaption></figure>
-  <h2>La idea</h2>
-  <ul>
-    <li>Tu vida empieza en tu cuarto. Sales de la casa y decides: ir a trabajar o no hacer nada.</li>
-    <li>Las decisiones se toman yendo a los lugares, no escogiendo opciones en una pantalla.</li>
-    <li>Los oficios y los minijuegos son de hacer: manejar, cocinar, armar, entrenar.</li>
-    <li>La meta es subir de estrato y mudarte a una casa mejor.</li>
-    <li>Se juega en tercera o en primera persona.</li>
-  </ul>
-  <h2>En qué va</h2>
-  <p>Estoy puliendo la casa para que todo se pueda usar, mover y tocar, con animaciones naturales y física. La meta es llevarlo a Steam, Play Store y App Store, y que además de divertir deje una enseñanza: aprovechar la vida y hacer lo que te gusta.</p>
-  <div class="next"><a href="#wearone-app">Anterior: App de WearOne</a><a href="#por-que">Siguiente: Por qué hago mis apps</a></div>
-</div></article>
+<article data-view="vida-real" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Vida Real: no todo es lo que decides, también es lo que te tocó</h1>
+    <p class="intro">Un juego en 3D que estoy haciendo en Godot: un simulador de vida ambientado en Bogotá, empezando por Suba.</p>
+    <div class="chips"><span class="chip f">En desarrollo</span><span class="chip">Godot</span></div>
+  </div></header>
+  <div class="wrap">
+    <div class="pendiente"><b>Capturas del juego en camino.</b> Lo de abajo es una ilustración de la idea, no el juego.</div>
+    <div class="texto">
+      <h2>La idea</h2>
+      <ul>
+        <li>Tu vida empieza en tu cuarto. Sales de la casa y decides: ir a trabajar o no hacer nada.</li>
+        <li>Las decisiones se toman yendo a los lugares, no escogiendo opciones en una pantalla.</li>
+        <li>Los oficios y los minijuegos son de hacer: manejar, cocinar, armar, entrenar.</li>
+        <li>La meta es subir de estrato y mudarte a una casa mejor.</li>
+        <li>Se juega en tercera o en primera persona.</li>
+      </ul>
+      <h2>En qué va</h2>
+      <p>Estoy puliendo la casa para que todo se pueda usar, mover y tocar, con animaciones naturales y física. La meta es llevarlo a Steam, Play Store y App Store, y que además de divertir deje una enseñanza: aprovechar la vida y hacer lo que te gusta.</p>
+      <figure class="idea"><video src="media/7_vida_real.mp4" controls muted playsinline preload="metadata"></video><figcaption><b>Ilustración</b>Hecha para redes, no es el juego.</figcaption></figure>
+    </div>
+    <div class="sig"><a href="#wearone-app">Anterior: App de WearOne</a><a href="#por-que">Siguiente: Por qué hago mis apps</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="por-que" hidden><div class="page">
-  <a class="back" href="#apps">Volver a las apps</a>
-  <h1>Por qué hago mis propias apps</h1>
-  <p class="intro">Vender modelos 3D tiene mucho trabajo repetitivo, y casi todas mis apps salieron de ahí.</p>
-  <p>En Cults3D cada modelo necesita su descripción, sus fotos y su momento. También toca estar pendiente de qué se está vendiendo para saber qué diseñar después. Y en el taller siempre aparece algo que hacer a mano: un molde, un forro, un alerón para un carro.</p>
-  <p>Empecé a hacer apps para quitarme ese trabajo de encima y dedicarle más tiempo a modelar. Las comparto aquí por dos razones: le pueden servir a otros creadores, y muestran lo que puedo construir para un negocio que tenga su propio trabajo repetitivo.</p>
-  <div class="next"><a href="#vida-real">Anterior: Vida Real</a><a href="#sobre-mi">Contacto</a></div>
-</div></article>
+<article data-view="por-que" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#apps">Volver a las apps</a>
+    <h1>Por qué hago mis propias apps</h1>
+    <p class="intro">Vender modelos 3D tiene mucho trabajo repetitivo, y casi todas mis apps salieron de ahí.</p>
+  </div></header>
+  <div class="wrap">
+    <div class="texto">
+      <p>En Cults3D cada modelo necesita su descripción, sus fotos y su momento. También toca estar pendiente de qué se está vendiendo para saber qué diseñar después. Y en el taller siempre aparece algo que hacer a mano: un molde, un forro, un alerón para un carro.</p>
+      <p>Empecé a hacer apps para quitarme ese trabajo de encima y dedicarle más tiempo a modelar. Rolo Lab es donde las muestro, por dos razones: le pueden servir a otros creadores, y muestran lo que puedo construir para un negocio que tenga su propio trabajo repetitivo.</p>
+    </div>
+    <div class="sig"><a href="#vida-real">Anterior: Vida Real</a><a href="#sobre-mi">Contacto</a></div>
+  </div>
+</article>
 
-<article class="band" data-view="sobre-mi" hidden><div class="page">
-  <a class="back" href="#inicio">Volver al inicio</a>
-  <h1>Sobre mí</h1>
-  <p class="intro">Soy de Bogotá. Modelo en 3D y vendo mis modelos en Cults3D como Vart3des.</p>
-  <p>También hago modelado 3D por encargo, como réplicas a partir de fotos, y apps a la medida para negocios que quieren una herramienta como las que muestro aquí.</p>
-  <h2>Contacto</h2>
-  <p>Encuéntrame como Vart3des en Cults3D, o mira mi código en <a href="https://github.com/vartedes">GitHub</a>.</p>
-  <div class="next"><a href="#inicio">Inicio</a><a href="#apps">Ver las apps</a></div>
-</div></article>
+<article data-view="sobre-mi" hidden>
+  <header class="cab"><div class="wrap">
+    <a class="volver" href="#inicio">Volver al inicio</a>
+    <h1>Sobre Rolo Lab</h1>
+    <p class="intro">Rolo Lab es mi laboratorio de apps y 3D en Bogotá.</p>
+  </div></header>
+  <div class="wrap">
+    <div class="texto">
+      <p>Modelo en 3D y vendo mis modelos en Cults3D como Vart3des. También hago modelado 3D por encargo, como réplicas a partir de fotos, y apps a la medida para negocios que quieren una herramienta como las que ves aquí.</p>
+      <h2>Contacto</h2>
+      <p>Escríbeme por Instagram o TikTok, donde estoy como Rolo Lab. Mis modelos están en Cults3D como Vart3des y mi código en <a href="https://github.com/vartedes">GitHub</a>.</p>
+    </div>
+    <div class="sig"><a href="#inicio">Inicio</a><a href="#apps">Ver las apps</a></div>
+  </div>
+</article>
 </main>
 
-<footer class="band"><div class="wrap">Vart3des · Bogotá, Colombia</div></footer>
+<footer><div class="wrap"><span>Rolo Lab, Bogotá</span><span>En Cults3D como Vart3des</span></div></footer>
 
 <script>
 {
@@ -349,60 +585,20 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   };
   addEventListener('hashchange',route);route();
 
-  const chips=[...document.querySelectorAll('.chips button')];
-  const cards=[...document.querySelectorAll('#grid .card')];
-  chips.forEach(b=>b.addEventListener('click',()=>{
-    const f=b.dataset.f;
-    chips.forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
-    cards.forEach(c=>c.hidden=!(f==='todas'||c.dataset.cat===f));
-  }));
+  /* the name prints once per visit */
+  const n=document.getElementById('nombre');
+  try{if(!sessionStorage.getItem('rl-impreso')){n.classList.add('imprime');sessionStorage.setItem('rl-impreso','1');}}catch(e){}
 
-  /* clay sculpt: subdivided icosphere, pushed by a few "brush strokes", flat-shaded */
-  const s=document.getElementById('sculpt');
-  const t=(1+Math.sqrt(5))/2;
-  let V=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
-  let F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
-  const nrm=p=>{const l=Math.hypot(...p);return p.map(c=>c/l)};
-  V=V.map(nrm);
-  for(let k=0;k<3;k++){
-    const cache={},nf=[];
-    const mid=(a,b)=>{const key=a<b?a+'_'+b:b+'_'+a;if(cache[key]!==undefined)return cache[key];V.push(nrm([(V[a][0]+V[b][0])/2,(V[a][1]+V[b][1])/2,(V[a][2]+V[b][2])/2]));return cache[key]=V.length-1};
-    for(const [a,b,c] of F){const ab=mid(a,b),bc=mid(b,c),ca=mid(c,a);nf.push([a,ab,ca],[b,bc,ab],[c,ca,bc],[ab,bc,ca])}
-    F=nf;
-  }
-  const strokes=[[[0.2,0.9,0.4],0.35,0.6],[[0.8,-0.2,0.5],-0.18,0.5],[[-0.6,0.3,0.7],0.22,0.45],[[0,-0.9,0.2],0.15,0.7]];
-  const brush=nrm([0.55,0.45,0.7]);
-  const P=V.map(v=>{let r=1+0.06*Math.sin(5*v[0])*Math.cos(4*v[2]);for(const [c,amt,w] of strokes){const d=Math.hypot(v[0]-c[0],v[1]-c[1],v[2]-c[2]);r+=amt*Math.exp(-(d*d)/(w*w))}return [v[0]*r,v[1]*r*1.08,v[2]*r]});
-  const L=nrm([-0.5,-0.75,0.6]);
-  const draw=a=>{
-    const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-    const R=Math.min(W*0.36,H*0.34),cx=W*0.55,cy=H*0.45;
-    const ca=Math.cos(a),sa=Math.sin(a),tl=0.25,ct=Math.cos(tl),st=Math.sin(tl);
-    const rot=([x,y,z])=>{const X=x*ca+z*sa,Z=-x*sa+z*ca;return [X,y*ct-Z*st,y*st+Z*ct]};
-    const Q=P.map(rot),B=V.map(rot);
-    const faces=[];
-    for(const [i,j,k] of F){
-      const A=Q[i],Bp=Q[j],C=Q[k];
-      const u=[Bp[0]-A[0],Bp[1]-A[1],Bp[2]-A[2]],v=[C[0]-A[0],C[1]-A[1],C[2]-A[2]];
-      const n=nrm([u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]);
-      if(n[2]<=0)continue;
-      const lam=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-      const ctr=[(V[i][0]+V[j][0]+V[k][0])/3,(V[i][1]+V[j][1]+V[k][1])/3,(V[i][2]+V[j][2]+V[k][2])/3];
-      const bd=Math.hypot(ctr[0]-brush[0],ctr[1]-brush[1],ctr[2]-brush[2]);
-      const pr=p=>(cx+p[0]*R).toFixed(1)+','+(cy+p[1]*R).toFixed(1);
-      const fill=bd<0.32?`hsl(${18+lam*8} 100% ${42+lam*22}%)`:`hsl(${168-lam*6} ${38+lam*20}% ${16+lam*52}%)`;
-      faces.push([A[2]+Bp[2]+C[2],`<polygon points="${pr(A)} ${pr(Bp)} ${pr(C)}" fill="${fill}" stroke="${fill}" stroke-width="0.6"/>`]);
-    }
-    faces.sort((p,q)=>p[0]-q[0]);
-    const ring=`<ellipse cx="${cx}" cy="${cy+R*1.22}" rx="${R*1.05}" ry="${R*0.2}" fill="#0a2b29"/><ellipse cx="${cx}" cy="${cy+R*1.18}" rx="${R*0.98}" ry="${R*0.17}" fill="#17605a"/><ellipse cx="${cx+R*0.1}" cy="${cy+R*1.16}" rx="${R*0.7}" ry="${R*0.09}" fill="#062220" opacity=".55"/>`;
-    s.innerHTML=ring+faces.map(f=>f[1]).join('');
-  };
-  let ang=0.6;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ro=new ResizeObserver(()=>draw(ang));ro.observe(s);
-  let last=0;
-  const home=document.querySelector('[data-view=inicio]');
-  const tick=ts=>{if(ts-last>40){ang+=0.012;last=ts;if(!home.hidden)draw(ang)}requestAnimationFrame(tick)};
-  if(!still)requestAnimationFrame(tick);
+  /* Cults Studio tabs on the home page */
+  const tabs=[...document.querySelectorAll('.pestanas [role=tab]')],img=document.getElementById('cs-img');
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t===b)));img.src=b.dataset.src;img.alt=b.dataset.alt;}));
+
+  /* screenshot galleries on app pages */
+  document.querySelectorAll('[data-galeria]').forEach(g=>{
+    const main=g.querySelector('.principal img'),bs=[...g.querySelectorAll('.miniaturas button')];
+    bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));main.src=b.dataset.src;main.alt=b.getAttribute('aria-label');}));
+  });
+
 }
 </script>
 </body>
